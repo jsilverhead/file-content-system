@@ -1,0 +1,1 @@
+```phpabsract class Art {}```

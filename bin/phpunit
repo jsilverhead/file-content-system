@@ -1,0 +1,14 @@
+#!/usr/bin/env php
+<?php
+
+$phpunit = __DIR__.'/../vendor/bin/phpunit';
+
+if (!file_exists($phpunit)) {
+    echo "PHPUnit not found. Run 'composer install' first.\n";
+    exit(1);
+}
+
+$command = escapeshellcmd($phpunit) . ' ' . implode(' ', array_map('escapeshellarg', array_slice($argv, 1)));
+passthru($command, $returnCode);
+
+exit($returnCode);

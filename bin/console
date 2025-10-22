@@ -1,0 +1,21 @@
+#!/usr/bin/env php
+<?php
+
+require_once __DIR__.'/../vendor/autoload.php';
+
+use App\Command\Service\CapitalizationService;
+use App\Command\Service\DecryptionService;
+use App\Command\Service\EncryptionService;
+use App\Command\Service\FileContentService;
+use Symfony\Component\Console\Application;
+
+$application = new Application();
+
+$application->add(new App\Command\DebugCommand());
+$application->add(new App\Command\ReverseFileContentCommand(new FileContentService()));
+$application->add(new App\Command\EncryptFileCommand(encryptionService: new EncryptionService(), fileContentService: new FileContentService()));
+$application->add(new App\Command\DecryptFileCommand(decryptionService: new DecryptionService(),fileContentService: new FileContentService()));
+$application->add(new App\Command\ListFilesCommand());
+$application->add(new App\Command\CapitalizeFileCommand(capitalizationService: new CapitalizationService(),fileContentService: new FileContentService()));
+
+$application->run();
